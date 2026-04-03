@@ -42,3 +42,9 @@ body {
 .animate-fadeIn {
   animation: fadeIn 0.5s ease-out;
 }
+
+.font-basketball {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
