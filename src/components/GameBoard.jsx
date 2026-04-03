@@ -77,7 +77,7 @@ const GameBoard = ({ digitCount = 3, onBackToStart }) => {
     };
 
     return (
-        <div className="max-w-6xl mx-auto p-4 sm:p-8 space-y-8 pb-12 animate-fadeIn font-sans">
+        <div className="max-w-6xl mx-auto p-3 sm:p-8 space-y-6 sm:space-y-8 pb-12 animate-fadeIn font-sans">
             <div className="text-center space-y-2 sm:space-y-4">
                 <div className="flex items-center justify-between">
                     <button onClick={onBackToStart} className="flex items-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold rounded-xl backdrop-blur-sm border border-white/20 transition-all active:scale-95">← 모드 변경</button>
@@ -96,16 +96,16 @@ const GameBoard = ({ digitCount = 3, onBackToStart }) => {
 
             <div className="grid lg:grid-cols-[3fr_2fr] gap-6 sm:gap-12 items-start">
                 <div className="space-y-4 sm:space-y-6">
-                    <div className="flex justify-around items-center bg-orange-900/40 p-3 sm:p-8 rounded-[2rem] sm:rounded-3xl border border-orange-400/30 backdrop-blur-md gap-2 sm:gap-6">
+                    <div className="flex justify-around items-center bg-orange-900/40 p-2 sm:p-8 rounded-[1.5rem] sm:rounded-3xl border border-orange-400/30 backdrop-blur-md gap-1 sm:gap-6">
                         <div className="flex-1"><CharacterCard name="Choyul" imagePath="images/CY.webp" isActive={currentPlayer === 'Choyul'} /></div>
                         <div className="text-2xl sm:text-4xl font-black text-orange-400 animate-pulse px-2">VS</div>
                         <div className="flex-1"><CharacterCard name="Gecko(백합)" imagePath="images/BH.webp" isActive={currentPlayer === 'Gecko'} /></div>
                     </div>
-                    <div className="bg-slate-800 p-4 sm:p-8 rounded-[2rem] sm:rounded-3xl border-4 border-slate-700 shadow-2xl relative overflow-hidden">
+                    <div className="bg-slate-800 p-3 sm:p-8 rounded-[1.5rem] sm:rounded-3xl border-4 border-slate-700 shadow-2xl relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-orange-500 animate-pulse opacity-50"></div>
                         <div className="flex justify-center gap-2 sm:gap-4 mb-4 sm:mb-6">
                             {Array.from({ length: digitCount }, (_, i) => (
-                                <div key={i} className={`w-12 h-16 sm:w-16 sm:h-20 rounded-xl sm:rounded-2xl flex items-center justify-center text-2xl sm:text-4xl font-black transition-all duration-200 ${currentGuess[i] !== undefined ? 'bg-orange-600 text-white scale-105 shadow-lg border-b-4 sm:border-b-6 border-orange-800' : 'bg-slate-700 text-slate-500 border-2 border-dashed border-slate-600'}`}>
+                                <div key={i} className={`w-10 h-14 sm:w-16 sm:h-20 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-4xl font-black transition-all duration-200 ${currentGuess[i] !== undefined ? 'bg-orange-600 text-white scale-105 shadow-lg border-b-4 sm:border-b-6 border-orange-800' : 'bg-slate-700 text-slate-500 border-2 border-dashed border-slate-600'}`}>
                                     {currentGuess[i] ?? '?'}
                                 </div>
                             ))}

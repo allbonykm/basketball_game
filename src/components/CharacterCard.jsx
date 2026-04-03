@@ -15,13 +15,13 @@ const CharacterCard = ({ name, imagePath, isActive, status, isGod }) => {
             ? 'scale-105 sm:scale-110 ring-4 ring-yellow-400 bg-orange-50 shadow-2xl overflow-hidden'
             : 'scale-100 bg-white shadow-md grayscale opacity-70 overflow-hidden';
 
-    const avatarSize = isGod ? 'w-40 h-40 sm:w-80 sm:h-80' : 'w-32 h-32 sm:w-40 sm:h-40';
+    const avatarSize = isGod ? 'w-32 h-32 xs:w-40 xs:h-40 sm:w-80 sm:h-80' : 'w-24 h-24 xs:w-28 xs:w-28 sm:w-40 sm:h-40';
     const avatarShape = isGod ? 'rounded-3xl' : 'rounded-full';
     const textColor = isGod ? 'text-white' : 'text-slate-800';
     const statusColor = isGod ? 'text-yellow-300' : 'text-slate-500';
 
     return (
-        <div className={`p-4 sm:p-6 rounded-[2rem] sm:rounded-[3rem] transition-all duration-500 transform ${cardStyles} max-w-full overflow-hidden shadow-lg font-sans`}>
+        <div className={`p-2.5 sm:p-6 rounded-[1.5rem] sm:rounded-[3rem] transition-all duration-500 transform ${cardStyles} max-w-full overflow-hidden shadow-lg font-sans`}>
             <div className={`relative ${avatarSize} mx-auto overflow-hidden ${avatarShape} border-4 border-white shadow-2xl bg-white`}>
                 <img
                     src={imgError ? getInitialFallback(name) : imagePath}
@@ -34,7 +34,7 @@ const CharacterCard = ({ name, imagePath, isActive, status, isGod }) => {
                 />
                 {!isGod && isActive && <div className="absolute inset-0 ring-4 ring-inset ring-orange-500/30 rounded-full animate-pulsePointer pointer-events-none"></div>}
             </div>
-            <h3 className={`mt-6 text-2xl sm:text-3xl font-black text-center ${textColor} drop-shadow-lg tracking-tight font-basketball`}>{name}</h3>
+            <h3 className={`mt-3 sm:mt-6 text-xl sm:text-3xl font-black text-center ${textColor} drop-shadow-lg tracking-tight font-basketball`}>{name}</h3>
             {isActive && !isGod && (
                 <div className="mt-2 text-center animate-bounce">
                     <span className="px-3 py-1 bg-orange-500 text-white text-[10px] sm:text-xs font-black rounded-full uppercase tracking-widest shadow-sm">
